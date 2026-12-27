@@ -3,7 +3,7 @@
 Лёгкая операционная система на ядре Linux. Основа — Alpine Linux, рядом с musl установлена glibc, рабочий стол — Openbox. ISO собирается и проверяется в GitHub Actions.
 
 - **База:** Alpine Linux 3.25, ядро `linux-lts`, OpenRC, apk.
-- **glibc 2.44:** собирается из исходников и лежит в `/usr/glibc-compat`. Программы Alpine работают на musl, а программы, собранные для обычных дистрибутивов, — на glibc.
+- **glibc 2.44:** собирается из исходников в `/usr/glibc-compat` (урезанной копии у GNU нет: отключены multi-arch, mathvec, nscd и старые ядра). Программы Alpine — musl, чужие бинарники — glibc.
 - **Оболочка:** Openbox, панель tint2, меню jgmenu, файлы и рабочий стол PCManFM, вход через LightDM.
 - **Программы:** Dillo (качается при сборке, не в git), LXTerminal, Mousepad, htop, регулятор громкости.
 - **В git нет:** GCC, Mesa, GPU-прошивок, шрифтов, сборочного кэша. Иконки — свои, в `rootfs/usr/share/icons/ZenOS`.

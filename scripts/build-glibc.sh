@@ -26,15 +26,20 @@ echo "$GLIBC_SHA256  $tarball" | sha256sum -c -
 tar -xf "$tarball"
 
 cd build
-# Без этого 64-битные библиотеки уехали бы в lib64.
+# Урезанной glibc не существует (EGLIBC влили обратно в GNU). Режем сборку флагами:
+# multi-arch — варианты под каждый CPU (долго); mathvec — libmvec/AVX;
+# kernel=5.10 — без совместимости с древними ядрами; nscd/profile/tz — не для live.
 printf 'slibdir=%s/lib\nrtlddir=%s/lib\n' "$prefix" "$prefix" > configparms
 "$src/configure" \
 	--prefix="$prefix" \
 	--libdir="$prefix/lib" \
 	--libexecdir="$prefix/lib" \
 	--enable-bind-now \
+	--enable-kernel=5.10 \
 	--enable-stack-protector=strong \
 	--disable-build-nscd \
+	--disable-multi-arch \
+	--disable-mathvec \
 	--disable-nscd \
 	--disable-profile \
 	--disable-timezone-tools \
@@ -43,7 +48,8 @@ make -j"$(nproc)"
 make install DESTDIR="$stage"
 
 mkdir -p "$stage$prefix/lib/locale"
-for locale in C en_US ru_RU; do
+# en_US не ставим: C.UTF-8 хватает для чужих программ, ru_RU — для LANG системы.
+for locale in C ru_RU; do
 	I18NPATH="$src/localedata" ./testrun.sh ./locale/localedef \
 		--prefix="$stage" -i "$locale" -f UTF-8 "$locale.UTF-8"
 done
