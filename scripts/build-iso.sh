@@ -56,6 +56,10 @@ trap 'umount "$root/dev" "$root/proc" 2>/dev/null || :' EXIT
 # shellcheck disable=SC2046 # список пакетов намеренно разбивается на слова
 apk add --root "$root" --initdb --no-cache --allow-untrusted \
 	$(sed 's/#.*//' packages.txt) "$work/glibc.apk"
+
+echo "==> Шрифт и браузер (скачиваются, не хранятся в git)"
+apk add --root "$root" --no-cache font-dejavu dillo
+
 apk list --root "$root" --installed | sort > "$out/$name.packages.txt"
 
 echo "==> Настройка системы"
@@ -92,7 +96,8 @@ EOF
 ln -sf "/usr/share/zoneinfo/$ZENOS_TIMEZONE" "$root/etc/localtime"
 
 # В Alpine нет переводов Firefox, берём официальный языковой пакет той же версии.
-if [ -n "$ZENOS_FIREFOX_LANG" ]; then
+# Блок запускается, только если Firefox ESR присутствует в сборке.
+if [ -n "$ZENOS_FIREFOX_LANG" ] && grep -q '^firefox-esr-' "$out/$name.packages.txt"; then
 	firefox=$(sed -n 's/^firefox-esr-\([0-9.]*\)-r.*/\1/p' "$out/$name.packages.txt")
 	extensions=$root/usr/lib/firefox-esr/browser/extensions
 	mkdir -p "$extensions"
