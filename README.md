@@ -21,6 +21,8 @@
 
 3. Загрузитесь с флешки. Работают BIOS и UEFI, Secure Boot нужно отключить.
 
+В браузере — эмулятор [v647](https://github.com/JavaScript1111/v647) (ветка `arena/9cf486ad-v647`): откройте `v86.html` из артефакта сборки, укажите ISO как CD, в GRUB выберите **ZenOS (v86 emulator)**. Подробности в `emulator/README.md`.
+
 Или запустите в QEMU:
 
 ```sh

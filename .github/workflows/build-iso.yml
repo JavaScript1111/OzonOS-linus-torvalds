@@ -68,11 +68,17 @@ jobs:
           path: out/screenshots
           if-no-files-found: ignore
 
+      - name: Fetch v86 emulator (v647 latest)
+        continue-on-error: true
+        run: curl -fsSL -L -o out/v86.html https://github.com/JavaScript1111/v647/releases/download/latest/index.html
+
       - name: Upload ISO
         uses: actions/upload-artifact@v7
         with:
           name: zenos-iso
-          path: out/zenos-*
+          path: |
+            out/zenos-*
+            out/v86.html
           compression-level: 0
           if-no-files-found: error
 
