@@ -1,4 +1,5 @@
-# Пакеты Alpine, из которых состоит система. Пустые строки и # игнорируются.
+# Пакеты Alpine рантайма. В git нет: GCC, Mesa, GPU-прошивок, шрифтов, кэша, браузера.
+# Браузер и один TTF качаются в scripts/build-iso.sh. Иконки — в rootfs/usr/share/icons.
 
 # База
 alpine-base
@@ -12,29 +13,21 @@ pciutils
 tzdata
 usbutils
 
-# Ядро Linux, микрокод и прошивки (видео, Wi-Fi, Ethernet, звук)
+# Ядро (без GPU-firmware). Wi-Fi/сеть — современные прошивки.
 linux-lts
 amd-ucode
 intel-ucode
 kmod
 mkinitfs
-linux-firmware-amdgpu
 linux-firmware-ath10k
 linux-firmware-ath11k
 linux-firmware-ath12k
-linux-firmware-ath9k_htc
-linux-firmware-bnx2
 linux-firmware-brcm
-linux-firmware-i915
 linux-firmware-intel
 linux-firmware-mediatek
-linux-firmware-nvidia
-linux-firmware-radeon
 linux-firmware-rtl_nic
-linux-firmware-rtlwifi
 linux-firmware-rtw88
 linux-firmware-rtw89
-linux-firmware-xe
 sof-firmware
 wireless-regdb
 
@@ -49,14 +42,11 @@ polkit-elogind
 udisks2
 wpa_supplicant
 
-# Гостевые агенты: запускаются только внутри виртуальной машины
+# Гостевые агенты
 qemu-guest-agent
 spice-vdagent
 
-# X11
-mesa-dri-gallium
-mesa-egl
-mesa-gl
+# X11 без Mesa (fbdev/vesa)
 setxkbmap
 xf86-input-libinput
 xf86-video-fbdev
@@ -66,7 +56,7 @@ xorg-server
 xprop
 xrandr
 
-# Графическая оболочка: Openbox + tint2 + PCManFM
+# Оболочка
 jgmenu
 lightdm
 lightdm-gtk-greeter
@@ -93,9 +83,8 @@ pipewire-alsa
 pipewire-pulse
 wireplumber
 
-# Приложения
+# Приложения (браузера здесь нет — качается при сборке)
 brightnessctl
-firefox-esr
 htop
 lxterminal
 lxterminal-lang
@@ -103,12 +92,7 @@ mousepad
 mousepad-lang
 scrot
 
-# Оформление
-adwaita-icon-theme
-font-dejavu
-font-noto
-font-noto-emoji
+# GTK без тем иконок и шрифтов из apk
 gtk+3.0-lang
 gvfs
 gvfs-lang
-papirus-icon-theme

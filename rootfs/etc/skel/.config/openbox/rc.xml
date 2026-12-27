@@ -15,12 +15,12 @@
     <titleLayout>NLIMC</titleLayout>
     <keepBorder>yes</keepBorder>
     <animateIconify>no</animateIconify>
-    <font place="ActiveWindow"><name>Noto Sans</name><size>10</size><weight>bold</weight><slant>normal</slant></font>
-    <font place="InactiveWindow"><name>Noto Sans</name><size>10</size><weight>normal</weight><slant>normal</slant></font>
-    <font place="MenuHeader"><name>Noto Sans</name><size>10</size><weight>bold</weight><slant>normal</slant></font>
-    <font place="MenuItem"><name>Noto Sans</name><size>10</size><weight>normal</weight><slant>normal</slant></font>
-    <font place="ActiveOnScreenDisplay"><name>Noto Sans</name><size>10</size><weight>bold</weight><slant>normal</slant></font>
-    <font place="InactiveOnScreenDisplay"><name>Noto Sans</name><size>10</size><weight>normal</weight><slant>normal</slant></font>
+    <font place="ActiveWindow"><name>DejaVu Sans</name><size>10</size><weight>bold</weight><slant>normal</slant></font>
+    <font place="InactiveWindow"><name>DejaVu Sans</name><size>10</size><weight>normal</weight><slant>normal</slant></font>
+    <font place="MenuHeader"><name>DejaVu Sans</name><size>10</size><weight>bold</weight><slant>normal</slant></font>
+    <font place="MenuItem"><name>DejaVu Sans</name><size>10</size><weight>normal</weight><slant>normal</slant></font>
+    <font place="ActiveOnScreenDisplay"><name>DejaVu Sans</name><size>10</size><weight>bold</weight><slant>normal</slant></font>
+    <font place="InactiveOnScreenDisplay"><name>DejaVu Sans</name><size>10</size><weight>normal</weight><slant>normal</slant></font>
   </theme>
   <desktops>
     <number>2</number>

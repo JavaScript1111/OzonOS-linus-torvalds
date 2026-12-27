@@ -1,2 +1,9 @@
 /out/
+/build/
+/vendor/
 __pycache__/
+*.iso
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+*.apk
